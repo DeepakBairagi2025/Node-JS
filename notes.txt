@@ -1,0 +1,203 @@
+1. node vs express - node is the main thing express ke code se hum server ka code likh pate and server kaisa react karega wo bhi express ke help se likhte hai
+
+2.why is express js  - ye ek package hai, iske help se hum routing perform kar sakte hain.
+
+3.why express js - http is difficult to use, express makes this easier.
+
+4.routing - routes banaane ke process ko hum kahte hai routing.
+
+5.request, response and next- req mein saare data hota hai aane waale user ki request ki taraf ka, jaise ki uski location, device info and other things, res mein controls hote hai jinke basis pe hum server se response bhej paate hai, next is jest a push so that our request moves to the next thing which should be executed.
+
+note: when you have many name in your routing like
+facebook.com/profile/a
+facebook.com/profile/b
+facebook.com/profile/c
+then you don't create one routing for all of them you have to use dynamic routing at that time.
+•Dynamic Routes: whatever your common parts write those thing like in above
+(facebook.com/profile/) is common after the (/) use (:)semicolon then use any name, variable or anything like
+•Ex-app.get("/profile/:username", function (req,res){
+	res.send("Deepak");
+});
+
+•Note: Whatever you write after semicolon(:) it called (Params), like in above case (:username) so "username" is "Params". Whatever the value user give it store in this "username" so how can we access that value.
+•Whatever the request user send form browser you can get it in (req) so if we right (req.params.username) we can access that value.
+
+•We use "ejs" instead of html in backend, because the html is not dynamic so if we write 1+1 it will print as it is, but in "ejs" we have option to print it as it is or add it. EJS syntax is written in html but we use ejs because it is dynamic.
+
+•How can we do it ? 
+ex: res.render("index",{age:12});
+now in ejs write age to show age or use this <%=age%> between any tag like <h1><%=age%></h1>
+
+•EJS setup:
+1. install - npm i ejs
+2.configure - app.set("view engine", "ejs");
+3.ek views folder banao
+4.usmein ejs files banao
+5.send ki jagah render karo - render karte waqt make sure aap views folder ke andar waali hi koi file kaa naam likhein, aur render function mein .ejs mention naa karein.
+----------------------------------------------------------------
+6.Template engines - ye ek style of markup se convert karke aapko html dete hai, there are many type of templates like - pug, handlebars, ejs, jade, but we use ejs because ejs is very-very similar to html.
+------------------------------------------------
+7.Static files: images, stylesheets, frontend js setup karna
+•setup:
+1. create a folder called public
+2.create three folders inside it, images, stylesheets, javascripts
+3.configure the express static in script.js file
+4.understand the path
+--------------------------------------------------------------------
+8.Express Generator: create a folder structure and all the file and their syntax automatically.
+•Steps:-
+1.sabse pahle ek baar laptop par install karo globally
+2.npm i express-generator -g
+3.to create new app anywhere:
+	•open cmd move to desktop
+	•create new app
+	•express appname --view=ejs
+4.now use two commands
+	•cd appname
+	•npm i
+5.open it on vs code
+-------------------------------------------------------------
+
+9.MongoDB: It is a Data Base
+•There are mainly two type of database.
+1.Relational 2.Non-Relational
+
+•Diagram/Sides:
+Code side		Mongo DB side
+DB setup		DB formation
+Model			Collection
+Schema			Documents
+
+Note:Har naye app ka data store hoga storage mein, par usey directly rakne ki jagaj ek container mein rakhege, us container mein sirf us app ka data aayega.
+
+•Suppose there is amazon database in which are many type/variety of data has store like - user data, product data, orders data. so these variety are called collection.
+
+•Model - Model are the code we write to create a single collection in database so if we write code for user model that means we create user collection. For better help see diagram.
+
+•Schema: matlab aapko ye batana  hai ki banne waala har document mein kya kya hoga
+--------------------------------------
+
+Ex:
+•This will create database - mongoose.connect("mongodb://127.0.0.1:27017/practicekaro");
+•"practicekaro" can be change because here we give "database name" so to create "amazon database" give name "amazon".
+
+•This will create documents - 
+const userschema = mongoose.Schema({
+  username: String,
+  name: String,
+  age: Number
+})
+
+•This will create a model - mongoose.model("naam", schema);
+	•"naam" can be change and whatever the name we give that is the name of that collection for "user collection" give name "user".
+	•In the place of schema will write that thing or variable in which schema is stored in this case we will give "userschema".
+
+•for export we write this - module.exports = mongoose.model("user", userschema);
+	•Just add module.exports = and then add the line of model.
+
+•The whole code will look like these
+const mongoose = require("mongoose");
+
+//127.0.0.1 is localhost
+//27017 is local port for mongodb
+mongoose.connect("mongodb://127.0.0.1:27017/practicekaro");
+
+const userschema = mongoose.Schema({
+  username: String,
+  name: String,
+  age: Number
+})
+
+module.exports = mongoose.model("user", userschema);
+-----------------------------------------------
+1.Create, Delete, Update, and Remove:
+
+♦Create: To create you need model, just like the above code we create a model on that code. First import you model file like import above code file and save it in a variable
+Ex: const userModel = require("./user");
+
+•Now create a route and in route use this line
+	userModel.create({----------| 
+		username: "Deepak"	  |-----write here the schema thing same as above code
+		age: 21-------------------|
+	})
+•But this code is async suppose if print "ban gaya" after the so "ban gaya" will print first the the above code will run and if the above code get any error then it will arise a problem.
+•So use "await" keyword infront of userModel.create.
+•"await" can't work singly so for that use "async" keyword infront of function.
+•the code will look like this -
+router.get('/create', async function(req, res,) {
+  await userModel.create({
+    username: "Deepak",
+    age: 21,
+    name: "Deepak"
+  });
+  res.send("ban gaya");
+});
+
+•When the user create the above code return the user so its better to save it in a variable and print it. then the code will look like this - 
+router.get('/create', async function(req, res,) {
+  const createduser = await userModel.create({
+    username: "Deepak",
+    age: 21,
+    name: "Deepak"
+  });
+  res.send(createduser);
+});
+-------------------------------------------------
+•Use npm init in cmd to create package.json file so that you can use your all package you have been download till now.
+•In this .json file you can give you spcifice command to run you server.
+•You have to give a script, you can find a section name with "script" in that after the last command type (,) then give you command.
+•Ex: "khul-ja-sim-sim": "node app.js"
+•The above command can run in terminal but you have to use "run" command also in terminal like this.
+•npm run khul-ja-sim-sim
+•but there is a already a command to run you server that is "start".
+Ex: "start": "node app.js" , npm start
+--------------------------------------------------
+•Installing Packages:
+1.-save: Adds the package to the project's dependencies in package.json.
+2.-save-dev: Adds the package to the project's devDependencies (used only in development) in package.json.
+3.-g: Installs the package globally, making it available system-wide, not just in a specific project.
+4.-save-exact: Installs the exact version specified without updating for newer versions.
+5.-force: Forces npm to fetch and install packages even if they are already installed.
+----------------------------------------------
+Express JS
+
+•When you use middleware for routing then you have to use next(); function otherwise it will not go further in console.
+•but if you give two different routing and use next(); function in first one then it will not go to the second one why.
+•because there routing is different.
+Ex: app.use("/",(req, res, next) => {
+    console.log("Came in first middleware",req.url, req.method);
+    next();
+});
+app.use("/submit-details", (req, res, next) => {
+    console.log("Came in second middleware",req.url, req.method);
+    res.send("<p>Welcom to Complete Coding Nodejs series</p>");
+});
+
+Quote--->Note: As you can see there one routing is "/" and one is "/submit-details" they are different for going to the second middleware you have to route two similar middleware then the next() function will work.
+Ex:
+app.use("/",(req, res, next) => {
+    console.log("Came in first middleware",req.url, req.method);
+    //res.send("<p>Came from first middleware</p>");
+    next();
+});
+app.use("/",(req, res, next) => {
+    console.log("Came in another middleware",req.url, req.method);
+    res.send("<p>Came from another middleware</p>");
+});
+
+app.use("/submit-details", (req, res, next) => {
+    console.log("Came in second middleware",req.url, req.method);
+    res.send("<p>Welcom to Complete Coding Nodejs series</p>");
+});
+
+Quote---> Note: As you can see there are two similar middleware now if you run this code with server creating code then you see in console there are two result print
+•Came in first middleware / GET
+•Came in another middleware / GET
+--------------------------------------------------------
+
+Note: Can not call next(); after send();
+•What is it meaning ?
+•As you can see in above code the first routing send() function is comment because if it not comment then you get an error and your server will crash.
+•Because we already know that one you give once you run you send() function code then you will not allow to send another send() function
+•Another meaning: In Express: once you send response then it will end it there after that you can't send another.
+•Another meaning: In Node js: Cannot set header after they are sent to the client. You can check the node js code where after "res.on()" we give "res.end()" the we return it also.
